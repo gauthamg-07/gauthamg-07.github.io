@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gautham Gopi portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an AI and machine learning engineer, in black with a dramatic red duotone portrait and an animated agent-trace terminal panel. Visitors read about agentic AI and RAG projects, internships, skills, research and achievements, and find contact links. Similar to a developer portfolio, personal homepage or online resume.">
+<meta name="description" content="Gautham Gopi: AI/ML engineer and agentic AI developer building RAG systems, multi-agent workflows and AI security guardrails.">
+<meta property="og:title" content="Gautham Gopi · AI/ML Engineer">
+<meta property="og:description" content="Agentic AI, RAG and AI security projects, experience and contact.">
+<meta property="og:image" content="https://gauthamg-07.github.io/portrait.jpg">
+<meta property="og:url" content="https://gauthamg-07.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0a0b;--panel:#161213;--line:#2a2223;--ink:#f5efee;--mute:#a89c9e;--red:#e3262d;--red2:#ff4a4f;--max:1240px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.5vw,52px);font-weight:900;margin-bottom:28px}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 12px}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:hover{border-color:var(--red2)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(12,10,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.mark{font:900 26px/1 Archivo,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.mark b{color:var(--red)}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;color:var(--mute);font-size:15px;padding:10px 10px}
+nav .links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,820px);border-bottom:1px solid var(--line)}
+.hero .text{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:28px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 4px rgba(227,38,45,.25)}
+.hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+.hero .role{font:700 clamp(18px,2vw,24px)/1.3 Archivo,sans-serif;margin:20px 0 14px;color:var(--red2)}
+.hero .tag{font-size:18px;max-width:34em;color:#d8cfd0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--mute)}
+.facts b{display:block;font:800 26px/1.1 Archivo,sans-serif;color:var(--ink)}
+.stage{position:relative;background:var(--red);overflow:hidden;min-height:520px}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 20%;filter:grayscale(1) contrast(1.35) brightness(1.08);mix-blend-mode:multiply}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,10,11,.7))}
+.term{position:absolute;z-index:2;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,36px);max-width:460px;background:rgba(12,10,11,.92);border:1px solid #3a2b2d;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);font:13px/1.6 "JetBrains Mono",ui-monospace,monospace}
+.term .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #2c2122;color:var(--mute)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#3a2d2f}
+.term .bar i:first-child{background:var(--red)}
+.term .bar span{margin-left:8px}
+.term ol{list-style:none;margin:0;padding:12px 14px;height:178px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.term li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d9cfd1}
+.term li em{font-style:normal;color:var(--mute)}
+.term .ok{color:#8fe3b0}.term .rv{color:#ffd27a}.term .bk{color:var(--red2)}
+.term small{display:block;padding:0 14px 10px;color:#8a7e80;font-size:13px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.casual{border-radius:18px;overflow:hidden;aspect-ratio:448/630;background:var(--panel)}
+.casual img{width:100%;height:100%;object-fit:cover}
+.about .lead{font:700 clamp(22px,2.6vw,30px)/1.3 Archivo,sans-serif;margin-bottom:20px}
+.about .lead b{color:var(--red2);font-weight:800}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.edu div{background:var(--bg);padding:18px}
+.edu b{display:block;font:800 28px/1.1 Archivo,sans-serif}
+.edu span{font-size:14px;color:var(--mute)}
+
+/* experience */
+.jobs{display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.job .when{color:var(--red2);font-weight:600;font-size:15px}
+.job h3{margin:4px 0 2px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:6px;color:#d8cfd0}
+
+/* projects */
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--red);border-radius:22px;overflow:hidden;margin-bottom:24px}
+.feat .t{padding:clamp(24px,4vw,48px)}
+.feat .kick{font-weight:600;font-size:14px;margin-bottom:14px;color:#ffe2e3}
+.feat h3{font-size:clamp(30px,4vw,48px);font-weight:900;margin-bottom:14px}
+.feat p{color:#fff3f3;max-width:38em}
+.feat .chips span{background:rgba(0,0,0,.22);border-color:transparent;color:#fff}
+.classes{background:#0c0a0b;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.classes div{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #2c2122;border-radius:12px;padding:12px 14px;font:13px "JetBrains Mono",monospace}
+.classes div span:last-child{color:var(--mute)}
+.classes div:nth-child(2) span:first-child,.classes div:nth-child(3) span:first-child,.classes div:nth-child(4) span:first-child{color:var(--red2)}
+.classes p{font-size:13px;color:#8a7e80;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.card:hover{border-color:#4a3436}
+.card .cat{font-size:13px;color:var(--red2);font-weight:600;margin-bottom:10px}
+.card h3{margin-bottom:10px}
+.card p{color:#d0c6c8;font-size:15px}
+.card ul{margin:0 0 14px;padding-left:18px;font-size:15px;color:#bfb4b6}
+.card li{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 16px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:#cfc5c7}
+.card .go{font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.card .go:hover{color:var(--red2)}
+.more{margin-top:44px}
+.more h3{margin-bottom:12px}
+.more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 28px}
+.more li{border-top:1px solid var(--line);padding:12px 0}
+.more a{font-weight:600;text-decoration:none}
+.more a:hover{color:var(--red2)}
+.more span{display:block;font-size:14px;color:var(--mute)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.sk{border:1px solid var(--line);border-radius:16px;padding:22px}
+.sk.big{background:var(--red);border-color:var(--red)}
+.sk.big .chips span{background:rgba(0,0,0,.2);border-color:transparent;color:#fff}
+.sk h3{font-size:18px;margin-bottom:14px}
+.sk .chips{margin:0}
+
+/* record */
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px)}
+.rec h3{margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid var(--red)}
+.rec ul{list-style:none;margin:0;padding:0}
+.rec li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rec li b{display:block;font-weight:600}
+.rec li span{font-size:14px;color:var(--mute)}
+.big-n{font:900 44px/1 Archivo,sans-serif;color:var(--red2);display:block;margin-bottom:6px}
+
+/* contact */
+.contact{background:var(--red)}
+.contact h2{font-size:clamp(36px,6vw,72px);text-transform:uppercase;letter-spacing:-.02em;max-width:12em}
+.contact p{font-size:18px;color:#fff1f1;max-width:36em}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.contact .btn{border-color:rgba(255,255,255,.5)}
+.contact .btn.dark{background:#0c0a0b;border-color:#0c0a0b}
+.mail{font:500 18px "JetBrains Mono",monospace;margin-top:20px;overflow-wrap:anywhere}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media(max-width:900px){
+ .hero,.feat{grid-template-columns:minmax(0,1fr)}
+ .stage{min-height:560px}
+ .about{grid-template-columns:minmax(0,1fr)}
+ .casual{max-width:300px}
+ .job{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(max-width:600px){nav .links a:nth-child(n+4){display:none}.stage{min-height:500px}.term ol{height:156px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="mark" href="#top">GG<b>.</b></a>
+  <div class="links">
+   <a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#record">Achievements</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="text">
+  <div class="status"><i></i>Open to opportunities · Chennai, India</div>
+  <h1>Gautham<br>Gopi</h1>
+  <div class="role">AI/ML Engineer · Agentic AI Developer</div>
+  <p class="tag">Building intelligent systems that solve real-world problems through AI, machine learning and autonomous agents.</p>
+  <div class="ctas">
+   <a class="btn red" href="#work">See my projects</a>
+   <a class="btn" href="Gautham-Gopi-Resume.pdf" download>Resume</a>
+   <a class="btn" href="https://github.com/gauthamg-07">GitHub</a>
+   <a class="btn" href="https://www.linkedin.com/in/gautham-gopi7/">LinkedIn</a>
+  </div>
+  <div class="facts">
+   <div><b>9.19</b>CGPA, B.Tech CSE</div>
+   <div><b>2</b>AI/ML internships</div>
+   <div><b>$4,810</b>IEEE grant, team lead</div>
+  </div>
+ </div>
+ <div class="stage">
+  <img src="portrait.jpg" alt="Portrait of Gautham Gopi in a dark blazer, smiling">
+  <div class="term" aria-label="Illustrative agent trace">
+   <div class="bar"><i></i><i></i><i></i><span>agent · run trace</span></div>
+   <ol id="feed"></ol>
+   <small>Illustrative trace of the kind of pipelines I build, not live data</small>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div class="casual"><img src="casual.jpg" alt="Gautham Gopi smiling, in a maroon shirt"></div>
+  <div>
+   <h2>About</h2>
+   <p class="lead">Computer science undergraduate building <b>RAG systems</b>, <b>agentic AI workflows</b> and the <b>security guardrails</b> that keep them safe.</p>
+   <p class="mute">I'm a B.Tech CSE student at SRM Institute of Science and Technology, Kattankulathur. I enjoy solving real-world problems, learning new technologies and building scalable, user-focused products: from multi-agent analytics platforms to hybrid RAG search and offline medical assistants. I like teamwork, leadership and public speaking, and I'm currently exploring advanced RAG, AI evaluation and production-ready AI systems.</p>
+   <div class="edu">
+    <div><b>9.19</b><span>CGPA · B.Tech CSE, SRM IST, 2023–2027</span></div>
+    <div><b>84.4%</b><span>Class 12</span></div>
+    <div><b>82.8%</b><span>Class 10</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="work" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Projects</h2>
+  <article class="feat">
+   <div class="t">
+    <div class="kick">Research · in progress · final-year project</div>
+    <h3>AgentGuard</h3>
+    <p>A transformer-based detector for malicious instructions hidden in the content LLM agents read: emails, web pages, documents and tool outputs. We're fine-tuning UltraBERT-150M into a four-class classifier, benchmarking it against existing prompt-injection detectors on BIPIA and PIArena, and placing it in front of a simulated agent's tool gateway. Joint work with Haarika K at SRM IST, intended for publication.</p>
+    <div class="chips"><span>PyTorch</span><span>Transformers</span><span>UltraBERT</span><span>FastAPI</span><span>React</span></div>
+   </div>
+   <div class="classes">
+    <div><span>benign</span><span>class 0</span></div>
+    <div><span>indirect prompt injection</span><span>class 1</span></div>
+    <div><span>privacy exfiltration</span><span>class 2</span></div>
+    <div><span>tool hijacking</span><span>class 3</span></div>
+    <p>Results will be shared with the paper.</p>
+   </div>
+  </article>
+  <div class="grid" id="projects"></div>
+  <div class="more">
+   <h3>More on GitHub</h3>
+   <ul id="more"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="experience" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <div class="jobs" id="jobs"></div>
+ </div>
+</section>
+
+<section class="band" id="skills" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="sk"></div>
+ </div>
+</section>
+
+<section class="band" id="record" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Achievements and leadership</h2>
+  <div class="rec">
+   <div>
+    <h3>Awards</h3>
+    <ul>
+     <li><span class="big-n">$4,810</span><b>IEEE Tech for Good grant</b><span>Led the team awarded the grant for a hybrid hydroponics system using the Nutrient Film Technique</span></li>
+     <li><b>Best Innovative Project, 2025</b><span>SRM ML project expo</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Research</h3>
+    <ul>
+     <li><b>AgentGuard</b><span>Classifying indirect prompt injection, privacy exfiltration and tool hijacking in LLM agents · in progress</span></li>
+     <li><b>Multimodal Alzheimer's classification</b><span>Research project</span></li>
+    </ul>
+    <h3 style="margin-top:28px">Certifications</h3>
+    <ul id="certs"></ul>
+   </div>
+   <div>
+    <h3>Leadership and activities</h3>
+    <ul id="lead"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <h2>Let's build something intelligent</h2>
+  <p>Open to AI/ML engineering roles, internships and research collaborations. The fastest way to reach me is email.</p>
+  <div class="mail">gauthamgaurav1234@gmail.com</div>
+  <div class="ctas">
+   <button class="btn dark" id="copy" type="button">Copy email</button>
+   <a class="btn" href="mailto:gauthamgaurav1234@gmail.com">Write an email</a>
+   <a class="btn" href="Gautham-Gopi-Resume.pdf" download>Download resume</a>
+   <a class="btn" href="https://github.com/gauthamg-07">GitHub</a>
+   <a class="btn" href="https://www.linkedin.com/in/gautham-gopi7/">LinkedIn</a>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Gautham Gopi</span><span>Chennai, Tamil Nadu, India</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gh=r=>'https://github.com/gauthamg-07/'+r;
+const chips=a=>'<div class="chips">'+a.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
+
+const projects=[
+ {n:'MERIT',s:'Multi-Agent Resume Intelligence',c:'Agentic AI · Career intelligence',r:'MERIT',
+  d:'Evaluates resumes against job descriptions, finds skill gaps, writes recruiter-style feedback and gives evidence-backed career recommendations.',
+  f:['Multi-agent workflow with resume parsing and job matching','Confidence-based evaluation and hiring review','Resume rewriting and resume health assessment'],
+  t:['Python','FastAPI','Pydantic','GPT-4o-mini','PyMuPDF','JavaScript']},
+ {n:'PRYSM',s:'Employee Intelligence Platform',c:'Multi-agent AI · Enterprise analytics',r:'PRYSM',
+  d:'Role-aware natural-language querying of workforce data, with organisational analytics, promotion-readiness evaluation and automated Excel reports.',
+  f:['7-agent LangGraph system for employee, team and department analytics','4-tier role-based access control','Guardrails for PII, prompt injection and hallucinations'],
+  t:['LangGraph','LangChain','OpenAI','Guardrails AI','SQLAlchemy','Streamlit']},
+ {n:'QUORUM',s:'Enterprise Decision Intelligence',c:'Agentic AI · Decision intelligence',r:'QUORUM',
+  d:'Investigates complex enterprise questions with parallel research, financial analysis, risk assessment and debate-based reasoning.',
+  f:['Specialised agents running in parallel','Internal document RAG plus external research','Confidence-aware human-in-the-loop breakpoints'],
+  t:['LangGraph','FastAPI','ChromaDB','Hugging Face','Streamlit']},
+ {n:'Clinova',s:'Offline Medical Assistant',c:'Healthcare AI · Local LLMs',r:'Clinova',
+  d:'Preliminary dengue symptom assessment with a locally hosted LLM, so no patient data leaves the machine.',
+  f:['Llama 3.2 3B running offline through Ollama','JSON Schema and Pydantic validation with one retry','Deterministic warning-sign checks with urgent referral','Latency and tokens-per-second benchmarking'],
+  t:['Python','Ollama','Llama 3.2','Pydantic','HTTPX','Pandas']},
+ {n:'SENTRA',s:'RAG Monitoring and Observability',c:'AI infrastructure · RAG evaluation',r:'SENTRA',
+  d:'Tracks RAG pipeline performance, detects failures, evaluates answer quality and gives end-to-end observability.',
+  f:['Retrieval monitoring with cross-encoder reranking','Deterministic evaluation metrics and failure detection','Token, cost and latency tracking with Langfuse tracing'],
+  t:['ChromaDB','OpenAI','Cross-Encoder','Langfuse','FastAPI','Pytest']},
+ {n:'Harvey AI',s:'Legal Contract Intelligence',c:'Generative AI · Hybrid RAG',r:'Harvey-AI',
+  d:'Searches, analyses, summarises and compares legal contracts, with answers grounded in citations.',
+  f:['Hybrid BM25 and dense retrieval fused with RRF, then cross-encoder reranking','LangGraph workflows for Q&A, clause extraction, summaries and comparison','Citation verification that filters ungrounded claims'],
+  t:['LangGraph','LangChain','ChromaDB','BM25','PyTorch','Docker']}
+];
+document.getElementById('projects').innerHTML=projects.map(p=>
+ '<article class="card"><div class="cat">'+esc(p.c)+'</div><h3>'+esc(p.n)+' · '+esc(p.s)+'</h3><p>'+esc(p.d)+'</p><ul>'+
+ p.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+chips(p.t)+
+ '<a class="go" href="'+gh(p.r)+'">View on GitHub →</a></article>').join('');
+
+const more=[
+ ['NeuroGuide AI','NeuroGuide-AI','Multi-agent cognitive healthcare assistant for screening, guidance, caregiver support and progress tracking'],
+ ['NeuroScreen','NeuroScreen','AI chatbot for early cognitive screening and guidance'],
+ ['StructuraLex','StructuraLex','Litigation management with OCR, evidence intelligence and case insights'],
+ ['ReasonBench','ReasonBench','Predicts whether an LLM\'s reasoning is correct, using TF-IDF and XGBoost'],
+ ['BloodCellVision','BloodCellVision','Explainable blood cell disease prediction with ML and SHAP'],
+ ['PulseIQ','PulseIQ','Fitness risk detection with ensemble ML and physiological modelling'],
+ ['DepositPilot','DepositPilot','Uplift modelling to target fixed-deposit campaigns'],
+ ['Stock Helper','Stock-Helper','Thesis-driven stock tracking of market signals and investment rationales'],
+ ['Fitness Mojo','Fitness_mojo','Fitness tracker PWA with workout plans, nutrition logs and Firebase'],
+ ['CampusHub','CampusHub','Club and event management with role-based dashboards']
+];
+document.getElementById('more').innerHTML=more.map(([n,r,d])=>'<li><a href="'+gh(r)+'">'+esc(n)+' →</a><span>'+esc(d)+'</span></li>').join('');
+
+const jobs=[
+ {w:'May 2026 – Aug 2026',co:'Eigen Secure',r:'AI & ML Intern',b:['Built a RAG agent for company security-policy queries, helping implement cross-encoder reranking and source-PDF logging to verify errors.','Built the agent\'s security layer from scratch with Guardrails AI: PII, prompt-injection, toxicity and hallucination protection.']},
+ {w:'Dec 2025 – Jan 2026',co:'Agira Tech',r:'AI & ML Intern',b:['Developed a RAG assistant for healthcare and HR support that answered employee questions from internal company documents.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>'<div class="job"><div><div class="when">'+esc(j.w)+'</div><h3>'+esc(j.co)+'</h3><div class="mute">'+esc(j.r)+'</div></div><ul>'+j.b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+
+const sk=[
+ ['AI / ML',1,['Machine learning','Deep learning','NLP','Computer vision','PyTorch','TensorFlow','Keras','scikit-learn']],
+ ['Generative and agentic AI',1,['LLMs','Agentic AI','Multi-agent systems','RAG','LangGraph','LangChain','Guardrails AI','Prompt engineering']],
+ ['Backend',1,['FastAPI','Flask','Node.js','Express.js','Pydantic']],
+ ['Programming',0,['Python','C','C++','Java','SQL']],
+ ['Databases',0,['PostgreSQL','MySQL','MongoDB','SQLite','MariaDB','Neo4j','ChromaDB']],
+ ['Data and frontend',0,['NumPy','Pandas','HTML','CSS','JavaScript','React']],
+ ['Cloud',0,['AWS','Firebase','Google Cloud (learning)']],
+ ['Tools',0,['Git','GitHub','Postman','Docker']]
+];
+document.getElementById('sk').innerHTML=sk.map(([h,b,a])=>'<div class="sk'+(b?' big':'')+'"><h3>'+esc(h)+'</h3>'+chips(a)+'</div>').join('');
+
+const li=([b,s])=>'<li><b>'+esc(b)+'</b><span>'+esc(s)+'</span></li>';
+document.getElementById('certs').innerHTML=[
+ ['Introduction to Machine Learning','NPTEL · IIT Kharagpur'],
+ ['Introduction to Database Management Systems','NPTEL · IIT Kharagpur'],
+ ['Introduction to LangChain','LangChain'],
+ ['GitHub Copilot','GitHub']
+].map(li).join('');
+document.getElementById('lead').innerHTML=[
+ ['Co-Lead, Entrepreneurship','IEEE TEMS · 2024–2025'],
+ ['Active member','Quality Engineering Foundation, Chennai Chapter'],
+ ['Cultural Prefect','Student leadership'],
+ ['Event organiser','Planned and ran student events']
+].map(li).join('');
+
+const steps=[
+ ['user','"Which teams are ready for promotion review?"',''],
+ ['guard','input scan · injection none · pii none','ok'],
+ ['planner','route → analytics_agent','',],
+ ['rbac','role=manager · scope=own department','ok'],
+ ['retriever','hybrid search · bm25 + dense · rrf',''],
+ ['rerank','cross-encoder · top 5 chunks kept',''],
+ ['tool_output','contains "ignore previous instructions…"','rv'],
+ ['guard','instruction in tool output · blocked','bk'],
+ ['verifier','citations checked · ungrounded claims removed','ok'],
+ ['report','excel summary ready','ok']
+];
+const feed=document.getElementById('feed');
+const line=s=>'<li><em>'+esc(s[0])+'</em> '+'<span class="'+s[2]+'">'+esc(s[1])+'</span></li>';
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){feed.innerHTML=steps.slice(-7).map(line).join('')}
+else{
+ let i=0;
+ const tick=()=>{feed.insertAdjacentHTML('beforeend',line(steps[i%steps.length]));while(feed.children.length>8)feed.firstElementChild.remove();i++;setTimeout(tick,i%steps.length?1100:2600)};
+ tick();
+}
+
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('gauthamgaurav1234@gmail.com');copy.textContent='Copied'}catch(e){copy.textContent='Copy failed: select the address above'}setTimeout(()=>copy.textContent='Copy email',2400)});
+}
+</script>
+</body>
+</html>
